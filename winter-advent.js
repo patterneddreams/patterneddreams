@@ -36,9 +36,9 @@ if(root){
     });
     count.textContent=total+" из "+readings.length+" текстов открыто";
     bar.style.width=Math.round(total/readings.length*100)+"%";
+    root.querySelector(".winter-route-progress").setAttribute("aria-valuenow",String(total));
     status.textContent=total===readings.length
       ?"Все тексты зимнего календаря открыты."
-      ?"Открывай статьи календаря — прогресс сохранится в твоём архиве."
       :"Открой все четыре статьи, чтобы пройти зимний маршрут.";
     complete.hidden=total!==readings.length;
   }
