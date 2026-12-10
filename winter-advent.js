@@ -1,8 +1,8 @@
 const readings=[
-  {key:"rituals/yule",title:"Йоль: праздник середины зимы",href:"/rituals/yule/"},
-  {key:"mythology/gryla",title:"Гриля и Йольские парни",href:"/mythology/gryla/"},
-  {key:"rituals/iceland-dance-ban",title:"Запрет танцев на Рождество в Исландии",href:"/rituals/iceland-dance-ban/"},
-  {key:"rituals/iceland-masquerade",title:"Исландский обычай переодевания",href:"/rituals/iceland-masquerade/"}
+  {key:"rituals/yule",date:"5 декабря",title:"Йоль: праздник середины зимы",href:"/rituals/yule/"},
+  {key:"mythology/gryla",date:"12 декабря",title:"Гриля и Йольские парни",href:"/mythology/gryla/"},
+  {key:"rituals/iceland-masquerade",date:"19 декабря",title:"Исландский обычай переодевания",href:"/rituals/iceland-masquerade/"},
+  {key:"rituals/iceland-dance-ban",date:"26 декабря",title:"Запрет танцев на Рождество в Исландии",href:"/rituals/iceland-dance-ban/"}
 ];
 const root=document.querySelector(".winter-route");
 if(root){
@@ -20,7 +20,7 @@ if(root){
     mark.className="winter-mark";
     mark.setAttribute("aria-hidden","true");
     const title=document.createElement("span");
-    title.textContent=article.title;
+    title.textContent=article.date+" · "+article.title;
     link.append(mark,title);
     li.append(link);
     return li;
@@ -45,4 +45,9 @@ if(root){
   render();
   window.addEventListener("pd:me-change",render);
   window.addEventListener("storage",event=>{if(event.key==="pd:me")render();});
+}
+const special=document.querySelector(".advent-special");
+if(special){
+  const expires=Date.parse(special.dataset.expiresAt||"2027-01-01T00:00:00+03:00");
+  if(Date.now()>=expires)special.hidden=true;
 }
