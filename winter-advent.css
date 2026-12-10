@@ -12,3 +12,18 @@
 .winter-route-complete{margin:18px 0 0;padding:12px 14px;border:1px solid rgba(142,28,37,.55);text-align:center;color:#efc5a5;font-size:.83rem;line-height:1.5}
 .winter-route-complete[hidden]{display:none}
 @media(max-width:560px){.winter-route{margin:-12px 0 0;padding:20px 16px}.winter-route-list{grid-template-columns:1fr;gap:8px}}
+
+.advent-special{position:relative;z-index:2;padding:54px 24px 58px;background:radial-gradient(ellipse at 50% 0,rgba(142,28,37,.2),transparent 70%),#080707;border-top:1px solid rgba(212,168,67,.24);border-bottom:1px solid rgba(212,168,67,.24);color:#e7d7a0}
+.advent-shell{max-width:980px;margin:0 auto}
+.advent-kicker{text-align:center;color:#bd3440;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
+.advent-title{margin:8px 0 10px;text-align:center;color:#e3bd68;font-family:"Simphonia Deco",serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:400}
+.advent-intro{max-width:620px;margin:0 auto 26px;text-align:center;color:rgba(231,215,160,.8);font-size:.92rem;line-height:1.6}
+.advent-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.advent-reading{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;min-height:72px;padding:13px 15px;border:1px solid rgba(212,168,67,.24);background:rgba(0,0,0,.4);color:#e7d7a0;text-decoration:none;transition:border-color .2s,background .2s}
+.advent-reading:hover,.advent-reading:focus-visible{border-color:rgba(216,31,15,.8);background:rgba(142,28,37,.12)}
+.advent-date{color:#bd3440;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
+.advent-reading-title{font-size:.86rem;line-height:1.45}
+.advent-foot{margin-top:22px;text-align:center;color:rgba(231,215,160,.72);font-size:.82rem;line-height:1.6}
+.advent-profile-link{display:inline-block;margin-top:8px;color:#d4a843;text-decoration:none;border-bottom:1px solid rgba(212,168,67,.45)}
+.advent-profile-link:hover,.advent-profile-link:focus-visible{color:#f0c960;border-color:#f0c960}
+@media(max-width:600px){.advent-special{padding:38px 16px 42px}.advent-readings{grid-template-columns:1fr;gap:8px}.advent-reading{grid-template-columns:82px 1fr;min-height:66px;padding:11px 12px}.advent-intro{font-size:.86rem;margin-bottom:20px}}
