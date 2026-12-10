@@ -46,7 +46,7 @@ if(root){
   window.addEventListener("pd:me-change",render);
   window.addEventListener("storage",event=>{if(event.key==="pd:me")render();});
 }
-const special=document.querySelector(".advent-special");
+const special=document.querySelector(".advent-plaque");
 if(special){
   const expires=Date.parse(special.dataset.expiresAt||"2027-01-01T00:00:00+03:00");
   if(Date.now()>=expires)special.hidden=true;

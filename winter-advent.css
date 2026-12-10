@@ -27,3 +27,21 @@
 .advent-profile-link{display:inline-block;margin-top:8px;color:#d4a843;text-decoration:none;border-bottom:1px solid rgba(212,168,67,.45)}
 .advent-profile-link:hover,.advent-profile-link:focus-visible{color:#f0c960;border-color:#f0c960}
 @media(max-width:600px){.advent-special{padding:38px 16px 42px}.advent-readings{grid-template-columns:1fr;gap:8px}.advent-reading{grid-template-columns:82px 1fr;min-height:66px;padding:11px 12px}.advent-intro{font-size:.86rem;margin-bottom:20px}}
+
+.advent-plaque{max-width:440px;margin:12px auto 30px;border:1px solid rgba(212,168,67,.46);background:linear-gradient(110deg,rgba(212,168,67,.08),rgba(8,7,7,.84) 38%,rgba(142,28,37,.08));color:#d4a843}
+.advent-plaque>summary{display:flex;align-items:center;gap:11px;min-height:48px;padding:10px 15px;list-style:none;cursor:pointer}
+.advent-plaque>summary::-webkit-details-marker{display:none}
+.advent-calendar-icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.advent-plaque-title{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase}
+.advent-plaque-date{margin-left:auto;color:rgba(231,215,160,.6);font-size:.65rem;letter-spacing:.08em}
+.advent-plaque-chevron{margin-left:3px;color:#a9363e;font-size:1.05rem;transition:transform .2s}
+.advent-plaque[open] .advent-plaque-chevron{transform:rotate(180deg)}
+.advent-plaque-content{padding:0 16px 15px;border-top:1px solid rgba(212,168,67,.16)}
+.advent-plaque-content>p{margin:12px 0 8px;color:rgba(231,215,160,.6);font-size:.72rem;letter-spacing:.07em}
+.advent-plaque-content ol{display:grid;gap:5px;margin:0;padding:0;list-style:none}
+.advent-plaque-content li a{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:5px 0;color:#e7d7a0;text-decoration:none;font-size:.75rem;line-height:1.45}
+.advent-plaque-content li a:hover,.advent-plaque-content li a:focus-visible{color:#f0c960}
+.advent-plaque-content time{color:#d4a843}
+.advent-plaque-profile{display:inline-block;margin-top:8px;color:#d4a843;font-size:.7rem;text-decoration:none;border-bottom:1px solid rgba(212,168,67,.4)}
+.advent-plaque-profile:hover,.advent-plaque-profile:focus-visible{color:#f0c960;border-color:#f0c960}
+@media(max-width:560px){.advent-plaque{margin:8px 16px 24px}.advent-plaque>summary{gap:9px;padding:10px 12px}.advent-plaque-title{font-size:.63rem}.advent-plaque-date{font-size:.6rem}.advent-plaque-content li a{grid-template-columns:78px 1fr;font-size:.7rem}}
