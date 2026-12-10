@@ -1,47 +1,32 @@
-.winter-route{--winter-red:#8e1c25;max-width:680px;margin:-20px auto 0;padding:24px 26px;border:1px solid rgba(212,168,67,.4);background:radial-gradient(ellipse at 50% 0,rgba(142,28,37,.16),transparent 72%),rgba(10,8,8,.78);box-shadow:0 0 28px rgba(142,28,37,.1);color:#e7d7a0}
-.winter-route h2{margin:0 0 8px;color:#e3bd68;font-family:"Simphonia Deco",serif;font-size:clamp(1.35rem,4vw,1.8rem);font-weight:400;text-align:center}
-.winter-route-intro,.winter-route-status{text-align:center;font-size:.88rem;line-height:1.55;color:rgba(231,215,160,.78)}
-.winter-route-progress{height:3px;margin:17px 0 8px;background:rgba(212,168,67,.18)}
-.winter-route-progress span{display:block;width:0;height:100%;background:#a6222c;transition:width .35s ease}
-.winter-route-count{text-align:center;font-size:.72rem;letter-spacing:.08em;color:rgba(231,215,160,.65)}
-.winter-route-list{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px}
-.winter-route-list a{display:flex;align-items:baseline;gap:8px;color:#d4a843;text-decoration:none;font-size:.83rem;line-height:1.45}
-.winter-route-list a:hover,.winter-route-list a:focus-visible{color:#f0c960;text-decoration:underline}
-.winter-route-list .winter-mark{flex:none;color:rgba(231,215,160,.4)}
-.winter-route-list li.done .winter-mark{color:#bc3440}
-.winter-route-complete{margin:18px 0 0;padding:12px 14px;border:1px solid rgba(142,28,37,.55);text-align:center;color:#efc5a5;font-size:.83rem;line-height:1.5}
-.winter-route-complete[hidden]{display:none}
-@media(max-width:560px){.winter-route{margin:-12px 0 0;padding:20px 16px}.winter-route-list{grid-template-columns:1fr;gap:8px}}
-
-.advent-special{position:relative;z-index:2;padding:54px 24px 58px;background:radial-gradient(ellipse at 50% 0,rgba(142,28,37,.2),transparent 70%),#080707;border-top:1px solid rgba(212,168,67,.24);border-bottom:1px solid rgba(212,168,67,.24);color:#e7d7a0}
-.advent-shell{max-width:980px;margin:0 auto}
-.advent-kicker{text-align:center;color:#bd3440;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase}
-.advent-title{margin:8px 0 10px;text-align:center;color:#e3bd68;font-family:"Simphonia Deco",serif;font-size:clamp(2rem,6vw,3.4rem);font-weight:400}
-.advent-intro{max-width:620px;margin:0 auto 26px;text-align:center;color:rgba(231,215,160,.8);font-size:.92rem;line-height:1.6}
-.advent-readings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.advent-reading{display:grid;grid-template-columns:92px 1fr;align-items:center;gap:12px;min-height:72px;padding:13px 15px;border:1px solid rgba(212,168,67,.24);background:rgba(0,0,0,.4);color:#e7d7a0;text-decoration:none;transition:border-color .2s,background .2s}
-.advent-reading:hover,.advent-reading:focus-visible{border-color:rgba(216,31,15,.8);background:rgba(142,28,37,.12)}
-.advent-date{color:#bd3440;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}
-.advent-reading-title{font-size:.86rem;line-height:1.45}
-.advent-foot{margin-top:22px;text-align:center;color:rgba(231,215,160,.72);font-size:.82rem;line-height:1.6}
-.advent-profile-link{display:inline-block;margin-top:8px;color:#d4a843;text-decoration:none;border-bottom:1px solid rgba(212,168,67,.45)}
-.advent-profile-link:hover,.advent-profile-link:focus-visible{color:#f0c960;border-color:#f0c960}
-@media(max-width:600px){.advent-special{padding:38px 16px 42px}.advent-readings{grid-template-columns:1fr;gap:8px}.advent-reading{grid-template-columns:82px 1fr;min-height:66px;padding:11px 12px}.advent-intro{font-size:.86rem;margin-bottom:20px}}
-
-.advent-plaque{max-width:440px;margin:12px auto 30px;border:1px solid rgba(212,168,67,.46);background:linear-gradient(110deg,rgba(212,168,67,.08),rgba(8,7,7,.84) 38%,rgba(142,28,37,.08));color:#d4a843}
-.advent-plaque>summary{display:flex;align-items:center;gap:11px;min-height:48px;padding:10px 15px;list-style:none;cursor:pointer}
-.advent-plaque>summary::-webkit-details-marker{display:none}
-.advent-calendar-icon{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
-.advent-plaque-title{font-size:.69rem;letter-spacing:.13em;text-transform:uppercase}
-.advent-plaque-date{margin-left:auto;color:rgba(231,215,160,.6);font-size:.65rem;letter-spacing:.08em}
-.advent-plaque-chevron{margin-left:3px;color:#a9363e;font-size:1.05rem;transition:transform .2s}
-.advent-plaque[open] .advent-plaque-chevron{transform:rotate(180deg)}
-.advent-plaque-content{padding:0 16px 15px;border-top:1px solid rgba(212,168,67,.16)}
-.advent-plaque-content>p{margin:12px 0 8px;color:rgba(231,215,160,.6);font-size:.72rem;letter-spacing:.07em}
-.advent-plaque-content ol{display:grid;gap:5px;margin:0;padding:0;list-style:none}
-.advent-plaque-content li a{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:5px 0;color:#e7d7a0;text-decoration:none;font-size:.75rem;line-height:1.45}
-.advent-plaque-content li a:hover,.advent-plaque-content li a:focus-visible{color:#f0c960}
-.advent-plaque-content time{color:#d4a843}
-.advent-plaque-profile{display:inline-block;margin-top:8px;color:#d4a843;font-size:.7rem;text-decoration:none;border-bottom:1px solid rgba(212,168,67,.4)}
-.advent-plaque-profile:hover,.advent-plaque-profile:focus-visible{color:#f0c960;border-color:#f0c960}
-@media(max-width:560px){.advent-plaque{margin:8px 16px 24px}.advent-plaque>summary{gap:9px;padding:10px 12px}.advent-plaque-title{font-size:.63rem}.advent-plaque-date{font-size:.6rem}.advent-plaque-content li a{grid-template-columns:78px 1fr;font-size:.7rem}}
+.advent-plaque{position:relative;z-index:20;display:flex;align-items:stretch;width:min(410px,calc(100% - 32px));min-height:50px;margin:8px auto 26px;border:1px solid rgba(212,168,67,.48);background:linear-gradient(110deg,rgba(212,168,67,.07),rgba(8,7,7,.94) 45%,rgba(212,168,67,.04));color:#d4a843}
+.advent-plaque[hidden]{display:none}
+.advent-plaque-main{display:flex;flex:1;align-items:center;gap:11px;min-width:0;padding:9px 13px;color:#d4a843;text-decoration:none}
+.advent-calendar-icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+.advent-plaque-copy{display:grid;gap:2px;min-width:0}
+.advent-plaque-title{font-size:.62rem;letter-spacing:.13em;text-transform:uppercase}
+.advent-plaque-action{font-size:.76rem;line-height:1.35;color:#e7d7a0}
+.advent-plaque-date{margin-left:auto;white-space:nowrap;color:rgba(231,215,160,.68);font-size:.65rem}
+.advent-plaque-calendar{position:relative;display:flex;align-items:center;border-left:1px solid rgba(212,168,67,.2)}
+.advent-plaque-calendar>summary{display:flex;align-items:center;gap:5px;height:100%;padding:0 12px;list-style:none;color:rgba(212,168,67,.75);font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.advent-plaque-calendar>summary::-webkit-details-marker{display:none}
+.advent-plaque-chevron{font-size:1rem;transition:transform .2s}
+.advent-plaque-calendar[open] .advent-plaque-chevron{transform:rotate(180deg)}
+.advent-calendar-list{position:absolute;right:0;bottom:calc(100% + 8px);width:min(360px,calc(100vw - 32px));padding:12px 14px;border:1px solid rgba(212,168,67,.44);background:#080707;color:#e7d7a0;box-shadow:0 8px 26px #0009}
+.advent-calendar-list>p{margin:0 0 8px;color:rgba(231,215,160,.62);font-size:.68rem;letter-spacing:.08em}
+.advent-calendar-list ol{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.advent-calendar-list li a{display:grid;grid-template-columns:82px 1fr;gap:8px;padding:5px 0;color:#e7d7a0;text-decoration:none;font-size:.7rem;line-height:1.4}
+.advent-calendar-list li a:hover,.advent-calendar-list li a:focus-visible{color:#f0c960}
+.advent-calendar-list time{color:#d4a843}
+.advent-progress{max-width:440px;margin:-20px auto 0;text-align:center}
+.advent-progress-note{color:rgba(231,215,160,.7);font-size:.76rem;line-height:1.5}
+.advent-progress-note[hidden],.advent-badge[hidden]{display:none}
+.advent-badge{display:block;width:min(100%,390px);height:auto;margin:0 auto;border:1px solid rgba(212,168,67,.4)}
+.winter-advent-thread{display:grid;gap:10px;margin:34px auto 14px;padding:17px 0;border-block:1px solid rgba(212,168,67,.24);text-align:left;color:#e7d7a0}
+.winter-advent-thread-title{margin:0;color:#d4a843;font-size:.66rem;letter-spacing:.13em;text-transform:uppercase}
+.winter-advent-thread-status{margin:0;color:rgba(231,215,160,.68);font-size:.8rem;line-height:1.5}
+.winter-advent-thread-button{justify-self:start;padding:9px 13px;border:1px solid rgba(212,168,67,.48);background:transparent;color:#d4a843;font:inherit;font-size:.72rem;cursor:pointer}
+.winter-advent-thread-button:hover,.winter-advent-thread-button:focus-visible{border-color:#f0c960;color:#f0c960}
+.winter-advent-thread-button:disabled{opacity:.72;cursor:default}
+.winter-advent-next{color:#d4a843;font-size:.76rem;line-height:1.5;text-decoration:none}
+.winter-advent-next:hover,.winter-advent-next:focus-visible{color:#f0c960}
+@media(max-width:560px){.advent-plaque{width:calc(100% - 28px);margin:8px auto 20px}.advent-plaque-main{gap:8px;padding:8px 10px}.advent-plaque-title{font-size:.55rem}.advent-plaque-action{font-size:.68rem}.advent-plaque-date{font-size:.58rem}.advent-plaque-calendar>summary{padding:0 8px;font-size:0}.advent-calendar-list li a{grid-template-columns:76px 1fr;font-size:.67rem}.advent-progress{margin:-12px 16px 0}.winter-advent-thread{margin-top:28px;padding:14px 0}}
