@@ -1,53 +1,16 @@
-const readings=[
-  {key:"rituals/yule",date:"5 декабря",title:"Йоль: праздник середины зимы",href:"/rituals/yule/"},
-  {key:"mythology/gryla",date:"12 декабря",title:"Гриля и Йольские парни",href:"/mythology/gryla/"},
-  {key:"rituals/iceland-masquerade",date:"19 декабря",title:"Исландский обычай переодевания",href:"/rituals/iceland-masquerade/"},
-  {key:"rituals/iceland-dance-ban",date:"26 декабря",title:"Запрет танцев на Рождество в Исландии",href:"/rituals/iceland-dance-ban/"}
-];
-const root=document.querySelector(".winter-route");
-if(root){
-  const list=root.querySelector(".winter-route-list");
-  const count=root.querySelector(".winter-route-count");
-  const bar=root.querySelector(".winter-route-progress span");
-  const status=root.querySelector(".winter-route-status");
-  const complete=root.querySelector(".winter-route-complete");
-  list.replaceChildren(...readings.map(article=>{
-    const li=document.createElement("li");
-    li.dataset.key=article.key;
-    const link=document.createElement("a");
-    link.href=article.href;
-    const mark=document.createElement("span");
-    mark.className="winter-mark";
-    mark.setAttribute("aria-hidden","true");
-    const title=document.createElement("span");
-    title.textContent=article.date+" · "+article.title;
-    link.append(mark,title);
-    li.append(link);
-    return li;
-  }));
-  function render(){
-    let read={};
-    try{read=JSON.parse(localStorage.getItem("pd:me")||"{}").read||{};}catch{}
-    const total=readings.filter(article=>Boolean(read[article.key])).length;
-    root.querySelectorAll("li[data-key]").forEach(li=>{
-      const done=Boolean(read[li.dataset.key]);
-      li.classList.toggle("done",done);
-      li.querySelector(".winter-mark").textContent=done?"✦":"◇";
-    });
-    count.textContent=total+" из "+readings.length+" текстов открыто";
-    bar.style.width=Math.round(total/readings.length*100)+"%";
-    root.querySelector(".winter-route-progress").setAttribute("aria-valuenow",String(total));
-    status.textContent=total===readings.length
-      ?"Все тексты зимнего календаря открыты."
-      :"Открой все четыре статьи, чтобы пройти зимний маршрут.";
-    complete.hidden=total!==readings.length;
-  }
-  render();
-  window.addEventListener("pd:me-change",render);
-  window.addEventListener("storage",event=>{if(event.key==="pd:me")render();});
-}
-const special=document.querySelector(".advent-plaque");
-if(special){
-  const expires=Date.parse(special.dataset.expiresAt||"2027-01-01T00:00:00+03:00");
-  if(Date.now()>=expires)special.hidden=true;
-}
+const readings=[{"key":"rituals/yule","date":"2026-12-05","label":"5 декабря","title":"Йоль: праздник середины зимы","href":"/rituals/yule/"},{"key":"mythology/gryla","date":"2026-12-12","label":"12 декабря","title":"Гриля и Йольские парни","href":"/mythology/gryla/"},{"key":"rituals/iceland-masquerade","date":"2026-12-19","label":"19 декабря","title":"Исландский обычай переодевания","href":"/rituals/iceland-masquerade/"},{"key":"rituals/iceland-dance-ban","date":"2026-12-26","label":"26 декабря","title":"Запрет танцев на Рождество в Исландии","href":"/rituals/iceland-dance-ban/"}];
+const ME_KEY="pd:me";
+const READ_PREFIX="winter:";
+const badge=document.getElementById("advent-badge");
+const progressNote=document.getElementById("advent-progress-note");
+function readState(){try{return JSON.parse(localStorage.getItem(ME_KEY)||"{}")||{};}catch{return {};}}
+function confirmedReadCount(state=readState()){const map=state.read||{};return readings.filter(item=>Boolean(map[READ_PREFIX+item.key])).length;}
+function plural(n,one,few,many){const a=n%10,b=n%100;return a===1&&b!==11?one:a>=2&&a<=4&&(b<12||b>14)?few:many;}
+function renderProfile(){if(!progressNote||!badge)return;const done=confirmedReadCount();if(done===readings.length){progressNote.hidden=true;badge.hidden=false;}else{progressNote.hidden=false;badge.hidden=true;const left=readings.length-done;progressNote.textContent="До ачивки «Эксперт по исландскому Рождеству» осталось "+left+" "+plural(left,"статья","статьи","статей")+". ";}}
+function moscowDate(){const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
+function renderHome(){const plaque=document.querySelector(".advent-plaque");if(!plaque)return;const expires=Date.parse(plaque.dataset.expiresAt||"2027-01-01T00:00:00+03:00");if(Date.now()>=expires){plaque.hidden=true;return;}const today=moscowDate();const item=readings.find(x=>x.date===today)||readings.find(x=>x.date>today)||readings[readings.length-1];const link=document.getElementById("advent-today-link"),label=document.getElementById("advent-today-label"),date=document.getElementById("advent-today-date");if(!item||!link||!label||!date)return;link.href=item.href;link.setAttribute("aria-label","Открыть: "+item.title);label.textContent=item.date===today?"Открыть чтение дня":item.date>today?"Открыть ближайшее чтение":"Вернуться к зимнему чтению";date.textContent=item.label;}
+function make(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;}
+function renderArticle(){const key=location.pathname.split("/").filter(Boolean).join("/");const item=readings.find(x=>x.key===key);const body=document.querySelector(".article-body");if(!item||!body||body.querySelector(".winter-advent-thread"))return;const position=readings.indexOf(item);const section=make("section","winter-advent-thread");section.setAttribute("aria-label","Зимняя нить адвента");section.append(make("p","winter-advent-thread-title","зимняя нить · чтение "+(position+1)+" из "+readings.length));const button=make("button","winter-advent-thread-button","Отметить чтение");button.type="button";const status=make("p","winter-advent-thread-status","Отметь чтение, чтобы оно засчиталось для ачивки в профиле.");function syncButton(){const done=Boolean(readState().read?.[READ_PREFIX+item.key]);button.disabled=done;button.textContent=done?"Чтение отмечено ✓":"Отметить чтение";status.textContent=done?"Эта нить добавлена к зимней ачивке.":"Отметь чтение, чтобы оно засчиталось для ачивки в профиле.";}button.addEventListener("click",()=>{const state=readState();state.v=state.v||1;state.read=state.read||{};state.read[READ_PREFIX+item.key]=Date.now();state.updatedAt=Date.now();try{localStorage.setItem(ME_KEY,JSON.stringify(state));window.dispatchEvent(new CustomEvent("pd:me-change",{detail:state}));syncButton();}catch{status.textContent="Не получилось сохранить отметку в этом браузере.";}});section.append(button,status);const next=readings[position+1];if(next){const a=make("a","winter-advent-next","Следующая нить · "+next.label+" →");a.href=next.href;section.append(a);}else{section.append(make("p","winter-advent-thread-status","Четыре нити собраны."));}body.append(section);syncButton();window.addEventListener("pd:me-change",syncButton);}
+renderHome();renderProfile();renderArticle();
+window.addEventListener("pd:me-change",renderProfile);
+window.addEventListener("storage",event=>{if(event.key===ME_KEY)renderProfile();});
