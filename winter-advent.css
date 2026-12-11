@@ -40,3 +40,7 @@
 .advent-badge-title[hidden]{display:none}
 @media(max-width:560px){.advent-special-image{width:180px;height:180px}}
 @media(prefers-reduced-motion:reduce){.advent-special-image{animation:none}}
+
+.advent-badge-download{display:block;margin:18px auto 0;padding:11px 18px;border:1px solid rgba(212,168,67,.7);background:transparent;color:#d4a843;font:inherit;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.advent-badge-download:hover,.advent-badge-download:focus-visible{background:rgba(212,168,67,.1);border-color:#f0c960;color:#f0c960}
+.advent-badge-download[hidden]{display:none}
