@@ -2,11 +2,12 @@ const readings=[{"key":"rituals/yule","date":"2026-12-05","label":"5 декаб�
 const ME_KEY="pd:me";
 const READ_PREFIX="winter:";
 const badge=document.getElementById("advent-badge");
+const badgeTitle=document.getElementById("advent-badge-title");
 const progressNote=document.getElementById("advent-progress-note");
 function readState(){try{return JSON.parse(localStorage.getItem(ME_KEY)||"{}")||{};}catch{return {};}}
 function confirmedReadCount(state=readState()){const map=state.read||{};return readings.filter(item=>Boolean(map[READ_PREFIX+item.key])).length;}
 function plural(n,one,few,many){const a=n%10,b=n%100;return a===1&&b!==11?one:a>=2&&a<=4&&(b<12||b>14)?few:many;}
-function renderProfile(){if(!progressNote||!badge)return;const done=confirmedReadCount();if(done===readings.length){progressNote.hidden=true;badge.hidden=false;}else{progressNote.hidden=false;badge.hidden=true;const left=readings.length-done;progressNote.textContent="До ачивки «Эксперт по исландскому Рождеству» осталось "+left+" "+plural(left,"статья","статьи","статей")+". ";}}
+function renderProfile(){if(!progressNote||!badge)return;const done=confirmedReadCount();if(done===readings.length){progressNote.hidden=true;badge.hidden=false;if(badgeTitle)badgeTitle.hidden=false;}else{progressNote.hidden=false;badge.hidden=true;if(badgeTitle)badgeTitle.hidden=true;const left=readings.length-done;progressNote.textContent="До ачивки «Эксперт по исландскому Рождеству» осталось "+left+" "+plural(left,"статья","статьи","статей")+". ";}}
 function moscowDate(){const parts=new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Moscow",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return p.year+"-"+p.month+"-"+p.day;}
 function renderHome(){const entry=document.querySelector(".advent-special-entry");if(!entry)return;const expires=Date.parse(entry.dataset.expiresAt||"2027-01-01T00:00:00+03:00");if(Date.now()>=expires)entry.hidden=true;}
 function make(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text)node.textContent=text;return node;}
