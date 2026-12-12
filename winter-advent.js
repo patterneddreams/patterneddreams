@@ -20,11 +20,7 @@ async function downloadAchievementCard(){
   ctx.fillStyle="#d4a843";ctx.textAlign="center";ctx.font="18px Georgia,serif";ctx.fillText("УЗОРНЫЕ ГРЁЗЫ",540,132);
   ctx.fillStyle="#f0c960";ctx.font="48px Georgia,serif";ctx.fillText("ЭКСПЕРТ ПО",540,220);ctx.fillText("ИСЛАНДСКОМУ РОЖДЕСТВУ",540,280);
   ctx.strokeStyle="rgba(212,168,67,.55)";ctx.beginPath();ctx.moveTo(270,320);ctx.lineTo(810,320);ctx.stroke();
-  const art=document.createElement("canvas");art.width=820;art.height=820;const ac=art.getContext("2d",{willReadFrequently:true});ac.drawImage(image,0,0,820,820);
-  const pixels=ac.getImageData(0,0,820,820);const d=pixels.data;
-  for(let i=0;i<d.length;i+=4){const lum=.2126*d[i]+.7152*d[i+1]+.0722*d[i+2];const alpha=Math.round(d[i+3]*Math.max(0,Math.min(1,(248-lum)/150)));d[i]=255;d[i+1]=69;d[i+2]=30;d[i+3]=alpha;}
-  ac.putImageData(pixels,0,0);ctx.drawImage(art,130,350,820,820);
-  ctx.fillStyle="#d4a843";ctx.font="18px Georgia,serif";ctx.fillText("ЗИМНИЙ СПЕШЛ · 2026",540,1240);
+  ctx.drawImage(image,130,350,820,820);ctx.fillStyle="#d4a843";ctx.font="18px Georgia,serif";ctx.fillText("ЗИМНИЙ СПЕШЛ · 2026",540,1240);
   const blob=await new Promise(resolve=>card.toBlob(resolve,"image/png"));if(!blob){if(progressNote)progressNote.textContent="Не получилось сохранить карточку. Попробуй ещё раз.";return;}
   const url=URL.createObjectURL(blob);const link=document.createElement("a");link.href=url;link.download="ekspert-po-islandskomu-rozhdestvu.png";document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
